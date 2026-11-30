@@ -18,7 +18,7 @@ from TDK Manual (note: TDK manual pinout for the 8 pin connector side is reverse
 
 | DB9 (female) || RJ 45 |||
 | -- | -- | -- | -- | -- |
-| PIN  |  NAME  | PIN  | NAME | push pin color (RS black adapter)  | 
+| PIN  |  NAME  | PIN  | NAME | push pin colour (RS black adapter)  | 
 | 2 | RX | 2 | TX | Orange |
 | 3 | TX | 1 | RX | Blue |
 | 5 | GND | 8 | GND | White |
