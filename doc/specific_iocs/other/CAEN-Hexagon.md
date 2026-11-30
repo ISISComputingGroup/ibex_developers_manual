@@ -30,7 +30,7 @@ If the timing register is not set properly then you will see a `WARNING: Timing 
 
 ### Data file numbers out of sync
 
-This usually happens if one of the hexagons had a problem and a run was ended while one of them was not working, the hexagons create data files based on a run number sent to them. If there have been communication issues, the run number can be reset by running `set_run_number.bat` in `C:\Instrument\Apps\EPICS\support\CAENMCA\master` and giving the number to set. BE CAREFUL - giving wrong number can overwrite unsaved data on the hexagon. So make sure you get this right - check the hexagon file shares/ask the scientist. After resetting run number wait 10 seconds (for autosave) and then restart ibex - if you wish to avoid a full ibex restart you can kill isisicp and then restart CAENMCA_01     
+This usually happens if one of the hexagons had a problem and a run was ended while one of them was not working, the hexagons create data files based on a run number sent to them. If there have been communication issues, the run number can be reset by running `set_run_number.bat` in `C:\Instrument\Apps\EPICS\support\CAENMCA\master` and giving the number to set. BE CAREFUL - giving wrong number can overwrite unsaved data on the hexagon. So make sure you get this right - check the hexagon digitizer file shares/ask the scientist [the file share is \\ip.address.of.hexagon\storage` and is mapped with appropriate credentials on the instrument, see configuration macros for IP adderess of two hexagons, look in the ibex subfolder of the share] After resetting run number wait 10 seconds (for autosave) and then restart ibex - if you wish to avoid a full ibex restart you can kill isisicp and then restart CAENMCA_01     
 
 ### Noisy electronics
 
