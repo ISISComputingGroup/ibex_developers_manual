@@ -193,6 +193,7 @@ dbs
 dcalc
 dcom
 dcomcnfg
+DDR
 deadband
 deadbands
 deadman
@@ -394,6 +395,7 @@ isisstat
 isissupport
 iso
 isobus
+iSorb
 ITC
 iTC
 itc
@@ -499,6 +501,7 @@ Mannix
 Mantid
 Mantracourt
 Marlow
+Martyn
 masse
 Matlab
 matplotlib
@@ -524,6 +527,7 @@ Mihai
 minidump
 mins
 Mirion
+misconfigurations
 misconfigured
 mitigations
 mK
@@ -600,6 +604,7 @@ npcap
 NPort
 npp
 nt
+NTP
 nxs
 oercone
 Oerlikon
@@ -621,6 +626,7 @@ opi
 opis
 Ordela
 ORed
+overcount
 overspeed
 packagename
 Panchaud
@@ -681,6 +687,7 @@ procservcontrol
 procserver
 profiler
 programmatically
+Prologix
 proto
 protobuffers
 pseudocode
@@ -784,6 +791,8 @@ scsi
 sdk
 searchable
 seci
+seeked
+selog
 sendSlackMessage
 Sensirion
 setIOCName
@@ -895,6 +904,7 @@ TwinCAT
 txt
 ua
 uA
+uAh
 uamps
 UC
 UDP
@@ -985,3 +995,4 @@ YY
 yyyy
 zhex
 ZLO
+μs

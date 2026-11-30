@@ -15,6 +15,7 @@ Things to consider when updating `Tomcat/PVWS`:
 - Tomcat installer from https://tomcat.apache.org/download-90.cgi installed in `C:\Program Files\Apache Software Foundation\Tomcat 9.0` 
 - [`pvws`](https://github.com/ornl-epics/pvws) - we are using the latest nightly .war as of 01/11/24 - to update download this and place in the tomcat `dir\webapps` folder and restart the service
 - jdk 21 from https://adoptium.net/en-GB/ installed in `C:\Program Files\Eclipse Adoptium\jdk-21.0.5.11-hotspot`
+- You may need to update the max message size to `131072` as per "increasing maximum message size" of https://github.com/ornl-epics/pvws?tab=readme-ov-file#running-under-tomcat - this should be done in `C:\Program Files\Apache Software Foundation\Tomcat 9.0\webapps\pvws\WEB-INF\web.xml` as per the instruction in the installation section below.
 
 ### Problem solving during updating
 - Check that the file permissions on the tomcat directory are set so that `LOCAL SERIVCE` account has full access
@@ -80,7 +81,11 @@ this will start a https connector using the `.pfx` file generated from the certi
       
       `winpty openssl req -newkey rsa:2048 -keyout PRIVATEKEY.key -out MYCSR.csr`
    
-      The answers to the questions it asks can be found by opening the old certificate. Store the passphrase you use to encrypt the private key somewhere safe (e.g. keeper) and the private key in a sensible directory (e.g. `C:\certificates\yyyy-mm`)
+      The answers to the questions are as follows:
+      <img width="675" height="514" alt="image" src="https://github.com/user-attachments/assets/a7c366fa-898e-4298-9ba4-a0a838cf36b0" />
+
+	  
+	  Use the key passphrase stored in keeper to encrypt the private key and store the private key in a sensible directory (e.g. `C:\certificates\yyyy-mm`)
    1. Send the CSR to DI requesting a new certificate (use the group email account)
    1. wait for an email back with a link to the signed certificate 
 1. Once we receive the certificate back, generate a `.pfx`/`.p12` file (for simplicity, do this on the host)
@@ -89,7 +94,7 @@ this will start a https connector using the `.pfx` file generated from the certi
 
       `winpty openssl pkcs12 -export -out new_cert_yy_mm.pfx -inkey key.key -passin pass:PASSWORD -in cert.cer`
 
-      Where `key.key` is the private key created when you created your certificate signing request in step 2, `PASSWORD` is the passphrase used to generate that key, and `cert.cer` is the certificate you downloaded. When prompted enter the passphrase specified for the current certificate in `C:\Program Files\Apache Software Foundation\Tomcat 9.0\conf\server.xml` and also stored in keeper.
+      Where `key.key` is the private key created when you created your certificate signing request in step 2, `PASSWORD` is the passphrase from keeper used to generate that key, and `cert.cer` is the certificate you downloaded. When prompted for an export password enter the key-store password specified for the current certificate in `C:\Program Files\Apache Software Foundation\Tomcat 9.0\conf\server.xml` and also stored in keeper.
 
       Note: `winpty` may be required for openssl to function correctly on Windows. 
 1. Add `local service` to the users that can read the file you have just generated like so:

@@ -164,9 +164,22 @@ If the wiring table is correct, try a restart of the ISISICP - the DAE is only s
 
 If the system is running DAE3, then there is another possible cause. check the log for a line like
 ```
-Unable to create Quixtream on process20: Quixtream Error: Failed to bind the socket to the local port.
+Unable to create Quixtream on process42: Quixtream Error: Failed to bind the socket to the local port.
 ```
-The quickstream driver expects certain ports in the UDP dynamic range to be available - this error indicates something is not. It is not very helpful about which specific port (it uses UDP ports from `0xFE00` (65024) upwards) so a reboot may be the only option. 
+The quickstream driver expects certain ports in the UDP dynamic range to be available - this error can indicates either some of these ports are
+not free (grabbed by another process before ISISICP could) or there is a DAE fault. If a reboot of NDX and DAE doesn't clear it you can try again, 
+the whole situation is a bit of a race condition with different processes grabbing ports so a second reboot may work. Important thing is to have ibex
+started as soon as possible after reboot, any delay and another process may grab the port instead. If you have run `start_ibex_server` and ibex is currently running, then 
+it should auto-start on boot. If ibex is not running and you start it yourself post boot, there is a chance the delay may give another process time to grab the port. 
+
+The UDP ports used start at `0xFE00` (65024) and go upwards. Run  `netstat -a -n -o | findstr /i udp | findstr /i :65` to list UDP ports and owning process id (last column). Up to
+a couple of hundred ports above 65024 should be owned by the process id of ISISICP, if you see gaps that could be the issue. All the ISISICP ports will start with `UDP    192.168.1.1:` as they
+are just reserved on that private interface. What you need to look out for is something like  `UDP    0.0.0.0:65106`  at the top of this command output with a different number 
+to the ISISICP in the process ID column. If this port number then corresponds to a gap in the ISISICP list, the issue is this process.
+
+If all that looks OK, then it might be a DAE issue. The `processXY` mentioned in the log output is defined in `qxtrm_config.xml` to talk to `EthY` on the DAE3 card number X (both zero based indexes).   
+This connection port on the DAE3 card has a mac address `00-0A-35-00-0X-0Y` and IP address suffix `101 + 10*X + Y` with a prefix of `192.168.1`
+So `process42` is `00-0A-35-00-04-02` IP address suffix `101 + 10*4 + 2 = 143`  giving `192.168.1.143` as the DAE card IP address.
 
 ### Real DAE complains about missing cards/crates (new card/crate hardware has just need added)
 
@@ -203,7 +216,7 @@ If IBEX has either been in simulation mode or not running for a long time previo
 ```
 Quixtream Error: Failed to bind the socket to the local port."
 ``` 
-in the ICP log and some client applications may complain about `NULL Pointer` errors. The only solution is to reboot the NDX computer.
+in the ICP log and some client applications may complain about `NULL Pointer` errors. The only solution is to reboot the NDX computer. This can be done remotely within a cmd window using `shutdown /r /f /t 0`.
 
 ### Error code 112
 
@@ -365,7 +378,13 @@ Sometimes, the four histograms on the DAE display do not show a plot and stay di
 The DAE histogram display comes via a different route and does not recover the same way as the data acquisition does.  The solutions is to restart the DAE IOC (instructions above).
 
 ### DAE tab showing pink borders
-This seems to be a problem with CSS. To fix, restart the GUI. 
+
+This seems to be a problem with CSS. To fix, restart the GUI.
+
+### Detector diagnostics view showing no counts
+
+Verify that the integration range in the detector diagnostics view overlaps with the time-of-flight range specified in
+experiment setup.
 
 ### set a different run number
 
