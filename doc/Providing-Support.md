@@ -10,8 +10,8 @@ Everyone should start a thread in the "support issues" teams channel for any sup
 
 If remote, make sure you are either on the VPN or accessing a system on-site in some way.
 
-The on call number is `x1763` (as called from a RAL phone, and should be available between 7:00-23:00 7 days a week during cycle.
-The email address can be found in the address book as `ISIS Experiment Controls`.
+The on call number is the same as the daytime number and will forward automatically out of hours. We cover 7:00-23:00 7 days a week during cycle.
+The email address can be found in the address book as `ISIS Experiment Controls`. To call us in MS Teams phone we are `RAL ISIS Experiment Controls Group`
 
 ## Contents
 - [The types of support](#the-types-of-support)
@@ -90,11 +90,15 @@ There are a number of tips for [trouble shooting](#all_troubleshooting_links) al
 <details>
   <summary>I can't log in to *** computer</summary>
 
-  1. What is the name of the computer? 
-    - If it is the NDX or NDH, we care, look at the next steps, there are a small subset of other systems we support that others might be logging into which will be listed in the older SharePoint along with the access information as appropriate. 
-    - Anything else, NDC, NDL, NDW, cabin PCs, or an ISIS or CLRC domain account as opposed to a local instrument account:
-      - in office hours refer them to the Facilities IT service desk
-      - out of hours, if in cycle then in zoom phone call "ISIS IT Infrastructure on-call" (phone number 94499)
+  1. What is the name of the computer?
+    - NDX or NDH machine: the credentials for these machines are managed in Keeper. For instructions on adding scientists to records in Keeper, see {external+sysadmin:doc}`systems administration manual <services/Keeper>`.
+    - There are a small number of other systems we support that others might be logging into; the access credentials for these are in Keeper.
+    - NDC:
+      - If it is a **problem with / preventing usage of a Daxten**, provide best-efforts support for resolving the problem so that the Daxten may be used. Best efforts may mean doing nothing.
+      - If it is **any other type of problem** that does not directly relate to something we are responsible for (e.g support with using VNC or mounting the archive), treat the machine as per an NDL/NDW machine and refer to FIT/DI
+    - Anything else, NDL, NDW, cabin PCs, or an ISIS or CLRC domain account as opposed to a local instrument account:
+      - In office hours, refer them to the Facilities IT/DI service desk
+      - Out of hours, if in cycle then call "RAL ISIS IT Infrastructure On Call" in Teams (for phone number see tab in support issue channel)
     - If attempting to connect to EMMA, remember the -A
   1. Unable to connect to NDX via RDP
     - This is no longer an option, please use VNC
@@ -103,8 +107,8 @@ There are a number of tips for [trouble shooting](#all_troubleshooting_links) al
     - Check ping to the NDX, and to the NDH
       - If there are any issues with these pings, you can check DRAC. Basic DRAC information is in the {external+sysadmin:doc}`systems administration manual <systems/NDH>`.
       - If you are restarting via the DRAC, using `power cycle system (cold reboot)` should bring the system back
-  1. Wrong password entered too many times on anything other than NDX
-    - We can't resolve this
+  1. Wrong password entered too many times or account locked out of an ISIS/CLRC domain account
+    - Contact "RAL ISIS IT Infrastructure OnCall" in Teams phone out of hours (or phone number stored in `phone numbers.xlsx` in `support-issues` teams channel), or forward to FIT/DI in hours.
 </details>
 
 <details>
@@ -212,3 +216,13 @@ There are a number of tips for [trouble shooting](#all_troubleshooting_links) al
   
 To find contact numbers for instrument scientists and cabin phone numbers for instruments, the following website is available: [Instrument Map](https://www.isis.stfc.ac.uk/Pages/Instruments.aspx). On this page you can either click on the instrument (in the top image), or click the `Contacts And Support > Instrument Scientists` tab and find the instrument you are looking for.
 </details>
+
+<details>
+  <summary>Setting up a Support Phone/Work Phone</summary>
+
+The documentation for setting up a support phone can be found [here](https://stfc365.sharepoint.com/sites/DI-Servicedesk/SitePages/MobileGuidance.aspx).
+
+NOTE: When setting up a support phone, you will be required to enter your work Microsoft email and password to connect to Eduroam. Additionally, you should be prompted to enter your information into 'Microsoft Intune', which helps STFC manage the corporate apps such as Teams and enables the user to access the Play store without having to create a separate work google email account. If this application is not on your device, then there may have been an issue during its set up and you should visit the DI IT Service Desk at RAL R89 (2nd Floor - Walk in Service, no ticket is required).
+
+</details>
+

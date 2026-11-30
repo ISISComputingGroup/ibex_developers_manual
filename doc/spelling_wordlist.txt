@@ -137,6 +137,7 @@ configMenu
 configs
 configtool
 configurator
+configurer
 conserver
 correlator
 Cottee
@@ -161,6 +162,7 @@ csstudio
 ctrl
 Culham
 customisable
+cuvettes
 cxx
 Cybaman
 cyber
@@ -191,6 +193,7 @@ dbs
 dcalc
 dcom
 dcomcnfg
+DDR
 deadband
 deadbands
 deadman
@@ -230,6 +233,7 @@ dt
 dt
 dvd
 Ecorr
+Eduroam
 efxclipse
 EGU
 Eilidh
@@ -293,6 +297,7 @@ Gerrit
 getIOCGroup
 getIOCName
 getters
+GiB
 Gibbins
 GigE
 github
@@ -364,6 +369,7 @@ installable
 Instron
 interlayer
 intialisation
+Intune
 IOC
 ioc
 iocBoot
@@ -389,6 +395,7 @@ isisstat
 isissupport
 iso
 isobus
+iSorb
 ITC
 iTC
 itc
@@ -494,6 +501,7 @@ Mannix
 Mantid
 Mantracourt
 Marlow
+Martyn
 masse
 Matlab
 matplotlib
@@ -519,6 +527,7 @@ Mihai
 minidump
 mins
 Mirion
+misconfigurations
 misconfigured
 mitigations
 mK
@@ -595,6 +604,7 @@ npcap
 NPort
 npp
 nt
+NTP
 nxs
 oercone
 Oerlikon
@@ -616,6 +626,7 @@ opi
 opis
 Ordela
 ORed
+overcount
 overspeed
 packagename
 Panchaud
@@ -655,6 +666,7 @@ Postgres
 potentio
 potentiometry
 potentiostat
+Poweredge
 powerpoint
 powershell
 ppt
@@ -675,6 +687,7 @@ procservcontrol
 procserver
 profiler
 programmatically
+Prologix
 proto
 protobuffers
 pseudocode
@@ -778,6 +791,8 @@ scsi
 sdk
 searchable
 seci
+seeked
+selog
 sendSlackMessage
 Sensirion
 setIOCName
@@ -889,6 +904,7 @@ TwinCAT
 txt
 ua
 uA
+uAh
 uamps
 UC
 UDP
@@ -979,3 +995,4 @@ YY
 yyyy
 zhex
 ZLO
+μs

@@ -48,7 +48,7 @@ The GUI builds copy a JRE from `\\isis\inst$\Kits$\CompGroup\ICP\ibex_client_jdk
 - `git clone --recurse-submodules` the latest version of [our fork](https://github.com/ISISComputingGroup/Pydev) and create a new dependency update branch off of master. 
 - `git clone --recurse-submodules` the latest version of [the upstream](https://github.com/fabioz/Pydev) on to a vendor branch and merge this branch into the dependency update branch.
 - Run `mvn install` in the dependency update branch base directory. 
-- After a successful build, create a PR to merge the changes into master, and upload the updated repo to `\\shadow.isis.cclrc.ac.uk\ICP_P2W$`, this latest version should be named 'Pydev'.
+- After a successful build, create a PR to merge the changes into master, and upload the updated repo to `\\shadow.isis.cclrc.ac.uk\ICP_P2W$` (access this file-share via windows explorer), this latest version should be named 'Pydev'.
 - Remove and re-add the Pydev target platform dependency in the GUI
 
 ## Python
@@ -82,7 +82,15 @@ These packages include:
 - [`CaChannel`](https://github.com/isiscomputinggroup/cachannel)
 - [`epicscorelibs_pcas`](https://github.com/isiscomputinggroup/epicscorelibs_pcas)
 - [`epicscorelibs`](https://github.com/isiscomputinggroup/epicscorelibs)
-  - This is currently built manually, generating explicit wheels uploaded to [github releases](https://github.com/ISISComputingGroup/epicscorelibs/releases).
+  - This is currently built manually, generating explicit wheels and manually uploaded to [github releases](https://github.com/ISISComputingGroup/epicscorelibs/releases).
+  - To build these releases from our fork for a specific python version, create a `venv` using `uv` and run the build command in it.
+  - Note that you cannot use an old compiler, you will need visual studio >= 2026 at a minimum.
+```
+uv venv .venv --python 3.14  // replace with python version to be built
+.venv\Scripts\activate
+uv pip install build
+python -m build --wheel
+```
 
 {#dep_update_venvs}
 #### Virtual environments for our packages
@@ -160,7 +168,7 @@ In `c:\instrument\apps\epics\support\mysql\master\MySQLCppApp\src\mysql-connecto
   * ALARM
   * IOCLOG
 - Check that CS Studio IDE is loaded correctly
-- Update the Ansible playbook with the new version as per [these instructions](https://github.com/ISISComputingGroup/ansible-playbooks/tree/main?tab=readme-ov-file#updating-jdk-version). 
+- Update the Ansible playbook with the new version as per {ref}`ansibleupdatingjdk`
 
 ### Maven
 - There are two versions of maven, this is to update the one following the format `maven-X.x.x`

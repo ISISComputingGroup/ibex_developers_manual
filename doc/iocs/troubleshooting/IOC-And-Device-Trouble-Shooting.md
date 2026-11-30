@@ -299,10 +299,10 @@ Certain IOCs can be made to generate log files using the [ARACCESS component](/s
 ### Reading historical PV values from local database _after_ it has been backed up and truncated
 
 This can be done by _importing_ the backed-up database (usually on a network drive) into a local developer's copy, then reading/plotting from there.
-Example command from a request to read chopper values on MERLIN:
+Example command to read values from the backup on yyyy-dd-mm on INSTRUMENT, to be run in an EPICS terminal (the password is in keeper "Database Root Password"):
 
 ```
-mysql.exe -u root -p < [insert network back-up path here]\ndxMERLIN\ibex_database_backup_2024_01_30\ibex_db_sqldump_2024_01_30.sql
+mysql.exe -u root -p < \\isis\inst$\Backups$\stage-deleted\ndxINSTRUMENT\ibex_db_sqldump_yyyy_mm_dd.sql
 Enter password: ************
 ```
 
@@ -312,6 +312,6 @@ The local database can then be truncated to remove the import once work is compl
 
 ### `EPICS_CA_MAX_ARRAY_BYTES`
 
-The `EPICS_CA_MAX_ARRAY_BYTES` constant is used throughout ibex to specify the size of the largest waveform (which is usually produced by the dae). Large objects are need especially for (Live View)[/specific_iocs/dae/DAE-Live-View]. Currently the largest know version of this is on POLREF who want to see their linear detector with a time of flight 2D view. This has the size of:
+The `EPICS_CA_MAX_ARRAY_BYTES` constant is used throughout ibex to specify the size of the largest waveform (which is usually produced by the dae). Large objects are need especially for [Live View](/specific_iocs/dae/DAE-Live-View). Currently the largest know version of this is on POLREF who want to see their linear detector with a time of flight 2D view. This has the size of:
 
     5001 (time channels) * 640 * 8 ~ 20M
