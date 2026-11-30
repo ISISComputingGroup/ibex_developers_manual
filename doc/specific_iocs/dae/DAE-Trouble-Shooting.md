@@ -312,7 +312,6 @@ end run script. The log for this is stored at `C:\Data\log\post_command_<day>.lo
 
 - mapped drive (`d:`) is not (re)connected properly: often double clicking on the drive is enough to get it remapped
 - data is trying to copied to wrong cycle subdirectory - see not below about incorrect cycle. Look at `post_command*` log and check cycle number looks correct, it is read from `o:\setcycle.cmd`. As old cycles are mounted read-only you may see robocopy errors mentioning `The media is write protected` in this case. 
-- something else: fix and document here
 
 After fixing the issues the files will be copied after the next run is finished. So start and end a run (with a test like title), you may also want to put it in simulation mode if the DAE is switched off. Finally check the files have appeared in `<isis instrument folder>\<machine name>\Instrument\data\cycle_<cycle number>`.
 
