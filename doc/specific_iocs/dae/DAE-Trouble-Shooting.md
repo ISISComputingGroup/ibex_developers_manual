@@ -412,7 +412,7 @@ The isis cycle is contained in a local file `setcycle.cmd` on the NDX that is re
 - sometimes the first run in a cycle gets given the wrong number in the data file, but is put in the correct cycle directory. This is a "feature" as the cycle number is updated as part of copying the file, hence the file will already have been written using the previous number.  
 - if all files are in the wrong cycle, either the central copy has not been updated, or the `o:` drive on the instrument has become disconnected so it is not being updated to the latest version. Try clicking on `o:` in windows explorer to reconnect it, and confirm the file `o:\setcycle.cmd` exists and contains the correct cycle number. 
 
-To reconnect the `o:` drive, log on to the NDX and open the `o:` drive in windows explorer, which should reconnect using cached credentials. Then check that `o:\setcycle.cmd` has the correct cycle number. If the `o:` mapping is incorrect and is missing the `instrument` subdirectory, the network drive mapping needs to be readded so that `o:` points to the directory containing `setcycle.cmd`.
+To reconnect the `o:` drive, log on to the NDX and open the `o:` drive in windows explorer, which should reconnect using cached credentials. Then check that `o:\setcycle.cmd` has the correct cycle number. If the `o:` mapping is incorrect and is missing the `instrument` subdirectory, the network drive mapping needs to be re-added so that `o:` points to the directory containing `setcycle.cmd`.
 
 ### journal has run number in incorrect cycle
 
