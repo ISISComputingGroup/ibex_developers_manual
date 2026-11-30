@@ -81,7 +81,11 @@ this will start a https connector using the `.pfx` file generated from the certi
       
       `winpty openssl req -newkey rsa:2048 -keyout PRIVATEKEY.key -out MYCSR.csr`
    
-      The answers to the questions it asks can be found by opening the old certificate. Use the key passphrase stored in keeper to encrypt the private key and store the private key in a sensible directory (e.g. `C:\certificates\yyyy-mm`)
+      The answers to the questions are as follows:
+      <img width="675" height="514" alt="image" src="https://github.com/user-attachments/assets/a7c366fa-898e-4298-9ba4-a0a838cf36b0" />
+
+	  
+	  Use the key passphrase stored in keeper to encrypt the private key and store the private key in a sensible directory (e.g. `C:\certificates\yyyy-mm`)
    1. Send the CSR to DI requesting a new certificate (use the group email account)
    1. wait for an email back with a link to the signed certificate 
 1. Once we receive the certificate back, generate a `.pfx`/`.p12` file (for simplicity, do this on the host)
