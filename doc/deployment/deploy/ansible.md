@@ -16,7 +16,7 @@ We are working towards these playbooks being the declarative steps to provision 
 ## Setup 
 Preliminary steps to run these: 
 1. If you haven't already, set up a keeper account with access to our group's passwords.
-1. Make sure your ssh public keys (which should be stored [here](https://github.com/ISISComputingGroup/keys)) are deployed to instruments - see below for the playbook that does this
+1. Make sure your ssh public keys (which should be stored [here](https://github.com/ISISComputingGroup/ansible-playbooks/tree/main/ssh)) are deployed to instruments - see below for the playbook that does this
 1. Set up `Ubuntu` in the WSL if you're using a Windows control node - [Ansible does not support running on a windows control node natively](https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html#control-node-requirements). You will need your [SSH keys registered in the WSL](https://devblogs.microsoft.com/commandline/sharing-ssh-keys-between-windows-and-wsl-2/).
 1. Clone our `ansible-playbooks` repository and install Ansible, including plugins we require, by:
   1. `sudo snap install astral-uv --classic && git clone git@github.com:ISISComputingGroup/ansible-playbooks.git && cd ansible-playbooks`
@@ -92,7 +92,7 @@ These are:
 
 ### `deploy_ssh_keys.yaml`
 
-This is the windows equivalent of the Linux workflow for deploying [the group's ssh keys](https://github.com/ISISComputingGroup/keys) and turning off password auth in favour of public key auth. 
+This is the windows equivalent of the Linux workflow for deploying [the group's ssh keys](https://github.com/ISISComputingGroup/ansible-playbooks/tree/main/ssh) and turning off password auth in favour of public key auth. 
 
 To run this on all NDXes run `ansible-playbook windows/deploy_ssh_keys.yaml`. To limit to certain hosts/host groups use `--limit` ie. 
 `--limit NDXHRPD_SETUP` to just run on `NDXHRPD_SETUP` or `--limit muons` to only run on muon NDXes. 
@@ -125,7 +125,7 @@ To use this you need to run `ansible-playbook windows/deploy_wincred.yaml --ask-
 ### Initial SSH set up 
 
 This involves: 
-1) copying over the keys in [this repo](https://github.com/ISISComputingGroup/keys)
+1) copying over the keys in [this repo](https://github.com/ISISComputingGroup/ansible-playbooks/tree/main/ssh)
 2) disabling OpenSSH password-authentication (ie. you can only use pub/priv keys!)
 
 It can be run multiple times if for example you wanted to update the deployed keys if someone new joins the team or someone gets a new computer with a different public key. 
@@ -138,8 +138,6 @@ For example, to run this on `madara`:
 
 `ansible-playbook playbook_deploy_ssh_keys.yaml --ask-pass --limit madara`
 which will prompt for `madara`s ssh password. 
-
-This step also prompts for a personal access token to access the `keys` repo, which is in Keeper. 
 
 #### Turning off `sshd` password authentication (`playbook_turn_off_ssh_passwd_auth.yaml`)
 
