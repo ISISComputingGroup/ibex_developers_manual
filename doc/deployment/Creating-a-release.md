@@ -60,7 +60,7 @@ is recent enough to include the most recent changes in the
 
 1. Do the same for the `EPICS32` 32-bit build, replacing `EPICS` with `EPICS32` everywhere in the commands above.
 1. Check release is now listed in [`https://control-svcs.isis.cclrc.ac.uk/git/?a=project_list;pf=releases`](https://control-svcs.isis.cclrc.ac.uk/git/?a=project_list;pf=releases)
-1. Run the {ref}`instrumentdeployyaml` playbook on any test machines which will be used for manual system testing. 
+1. Run the {ref}`instrumentdeployyaml` playbook on any test machines which will be used for manual system testing, after setting the relevant deploy group's IBEX version in the inventory group vars.
 
 
 {#creating_release_testing_steps}
