@@ -238,9 +238,9 @@ Update `EPICS\ISIS\IocLogServer\master\LogServer\pom.xml` with new dependency ve
 
 If you update the source code of procServ/conserver the following applies too, but we should also update `cygwin` and rebuild the binaries periodically even if the source code is unchanged. To publish new binaries:
 - determine the host running the Jenkins job, look at the LABEL parameter of the build (this is currently ndhspare53)
-- mark the node as `temporarily offline` to stop any new jobs running, and kill any existing jobs running there. This is probably not strictly necexssary as these installatioons are not used by jobs directly, but is an additional safety precaution.
+- mark the node as `temporarily offline` to stop any new jobs running, and kill any existing jobs running there. This is probably not strictly necessary as these installations are not used by jobs directly, but is an additional safety precaution.
 - log onto the machine and update cygwin - goto https://www.cygwin.com/ in a web browser from the machine and download and run `setup-x86_64.exe`
-- let it update packages, you don't need to select any additional packages on teh screen presented just press `Next`
+- let it update packages, you don't need to select any additional packages on the screen presented just press `Next`
 
 There are two cygwin distributions on the computer in `c:\cygwin64` and `c:\mini_cygwin64`, the one in `cygwin64` is used to build programs and the one in `mini_cygwin64` is a minimal distribution that is copied to the instrument along with the built procServ/conserver programs to provide a runtime environment. Both of these need to be updated, so you will **need to run the above setup program twice** changing the installation directory between runs. When you update `c:\mini_cygwin64` there will likely be very few packages and nothing additional needs to be done other than update it. After you update the main `cygwin64` you will need to disable `ASLR` on `cygwin1.dll` - you can do this by running from a command window `disable_aslr.bat` (this is in the EPICS/too/master directory). If cygwin was installed from an admin account, then `disable_aslr` will need to be run from an admin terminal too or else you will get an access denied error when it tries to update the dll    
 
