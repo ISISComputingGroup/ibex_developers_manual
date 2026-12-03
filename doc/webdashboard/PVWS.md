@@ -14,12 +14,12 @@ Our config can be found [here.](https://github.com/ISISComputingGroup/pvws-confi
 Things to consider when updating `Tomcat/PVWS`:
 - Tomcat installer from https://tomcat.apache.org/download-90.cgi installed in `C:\Program Files\Apache Software Foundation\Tomcat 9.0` 
 - [`pvws`](https://github.com/ornl-epics/pvws) - we are using the latest nightly .war as of 01/11/24 - to update download this and place in the tomcat `dir\webapps` folder and restart the service
-- jdk 21 from https://adoptium.net/en-GB/ installed in `C:\Program Files\Eclipse Adoptium\jdk-21.0.5.11-hotspot`
+- The latest LTS jdk from [here](https://adoptium.net/en-GB) in the default install directory (`C:\Program Files\Eclipse adoptium\<version>`)
 - You may need to update the max message size to `131072` as per "increasing maximum message size" of https://github.com/ornl-epics/pvws?tab=readme-ov-file#running-under-tomcat - this should be done in `C:\Program Files\Apache Software Foundation\Tomcat 9.0\webapps\pvws\WEB-INF\web.xml` as per the instruction in the installation section below.
 
 ### Problem solving during updating
 - Check that the file permissions on the tomcat directory are set so that `LOCAL SERIVCE` account has full access
-- In the tomcat bin directory is `Tomcat9w` this will give you a config dialogue that you can use to check that the correct java path is provided
+- In the tomcat bin directory is `Tomcat9w` this will give you a config dialogue that you can use to check that the correct java path is provided - this will need to be run after updating java.
 - If you create a new directory structure for tomcat, remember to copy the old config over the top
 
 ## Setting up PVWS on a machine from scratch
