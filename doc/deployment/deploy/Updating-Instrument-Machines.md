@@ -1,5 +1,5 @@
 {#updating_instrument_email_template}
-# Email templates for pdating an instrument machine
+# Email templates for updating an instrument machine
 
 It is important to remember when making any changes to instruments (e.g. installing new IBEX versions, cleaning disk space etc) that they are in (potentially) constant use by the instrument scientists and so they must be properly informed. Below is a template of what to send to scientists, this should be sent from the Experiment Controls email account.
 
