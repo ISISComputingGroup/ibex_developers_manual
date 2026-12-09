@@ -85,3 +85,27 @@ This shows a column for each day in a sprint with the number of tickets in each 
 <summary>How it is updated</summary>
 It is updated each day, the first time someone looks at the page.
 </details>
+<details>
+<summary>How to assign the webserver a certificate</summary>
+  1. For access to the host, see the [systems administration wiki](https://shadow.nd.rl.ac.uk/ibex_sysadmin_manual/systems/Webserver.html).
+1. Request a new certificate
+   1. Use OpenSSL to generate a CSR (for simplicity, do this on the host using Git Bash):
+      
+      `openssl req -newkey rsa:2048 -keyout PRIVATEKEY.key -out MYCSR.csr`
+   
+      The answers to the questions are as follows:
+      
+      - Domain name: dataweb2.isis.ac.rl.uk
+      - Organization: UK Research and Innovation
+      - Organizational Unit: STFC
+      - City/locality: Swindon
+      - State/province: Wiltshire
+      - Country/region: GB
+
+      It will ask for a PEM passcode, in this case we can just leave it blank. Also leave all other answers blank.
+	  
+   1. Send the CSR to DI requesting a new certificate (use the group email account)
+   1. wait for an email back with a link to the signed certificate
+1. Once we receive the certificate back, you will want to download the `Certificate only, PEM encoded` option in this specific case, usual protocol is to download the `w/ chain` option. `openssl x509` reads the first certificate in the file, which is often an intermediate CA cert, and in this case we want it to be the leaf cert.
+1. Then you should move the old `dataweb2.isis.ac.rl.uk.cer` and `dataweb2.isis.ac.rl.uk.key` to a subfolder incase the current process goes wrong, and you can revert back to them.
+</details>
