@@ -108,7 +108,7 @@ It is updated each day, the first time someone looks at the page.
 1. Send the CSR to DI requesting a new certificate (use the group email account)
 	1. Wait for an email back with a link to the signed certificate
 1. Once we receive the certificate back, you will want to download the `Certificate only, PEM encoded` option in this specific case, usual protocol is to download the `w/ chain` option. `openssl x509` reads the first certificate in the file, which is often an intermediate CA cert, and in this case we want it to be the leaf cert.
-1. You should move the old `dataweb2.isis.ac.rl.uk.cer` and `dataweb2.isis.ac.rl.uk.key` (under C:\users\IBEXbuilder) to a subfolder incase the current process goes wrong, and you can revert back to them.
+1. You should move the old `dataweb2.isis.ac.rl.uk.cer` and `dataweb2.isis.ac.rl.uk.key` (under `C:\users\IBEXbuilder`) to a subfolder in case the current process goes wrong, and you can revert back to them.
 1. Put the new certificate and key files in place of the old ones, making sure the name is the same. Or you may change the JSON bourne webserver python file.
 1. Restart the webserver via the task scheduler.
 </details>
