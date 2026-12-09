@@ -103,7 +103,7 @@ It is updated each day, the first time someone looks at the page.
       - State/province: Wiltshire
       - Country/region: GB
 
-      It will ask for a PEM passcode, in this case we can just leave it blank. Also leave all other answers blank.
+      It will ask for a passphrase, in this case we can just leave it blank. Also leave all other answers blank.
 	  
 1. Send the CSR to DI requesting a new certificate (use the group email account)
 	1. Wait for an email back with a link to the signed certificate
