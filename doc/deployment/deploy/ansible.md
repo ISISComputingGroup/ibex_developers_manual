@@ -64,6 +64,7 @@ We use an evaluation image for this as our use case fits its [license agreements
 
 By default the image will persist, so you can stop and start the container as needed and it will keep its data. To remove, `rm -rf /tmp/windows/*` to delete all the volume data. 
 
+{#truncatedatabases}
 ### `truncate_databases.yaml`
 
 This performs a backup and truncation of the local databases on instruments. It will prompt for hosts so to run use:
@@ -73,9 +74,10 @@ This performs a backup and truncation of the local databases on instruments. It 
 {#instrumentdeployyaml}
 ### `instrument_deploy.yaml`
 
-This is the main playbook for deploying software to NDXes. Currently this stops the server if it is running and installs the JDK using the `jdk` role. 
+This is the main playbook for deploying software to NDXes.
 
 To use this you need to run `ansible-playbook windows/instrument_deploy.yaml` - it should prompt for hosts. 
+This playbook has been designed so it is idempotent, ie. if a step has already occurred such as deploying the JDK it will not be repeated.
 
 {#ansibleupdatingjdk}
 #### Updating JDK version
