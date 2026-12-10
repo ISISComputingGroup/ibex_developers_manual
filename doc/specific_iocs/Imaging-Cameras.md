@@ -14,9 +14,9 @@ cameras/*
 
 These are often controlled via their own PCs running bespoke software.  Running an IOC on the camera's control PC allows the instrument control machine to communicate with it.
 
-In general the IMAT instrument script run on NDXIMAT create folders on the relevant remote PC for the data to be stored in (using the mapped drives) and then communicates with the IOCs on the remote PC to take data. So NDXIMAT may create folders on e.g. `m:\` and then pass `c:\data` to the remove computer via setting a process variable in the script. In this case if `m:` is used in the relevant camera script then `m:\data` on NDXIMAT must map to `c:\data` on the camera PC so folders are craeted, if not then the script will fail with a remote directory missing error. Drive mappings may vary depening on the camera script, and teh new IMAT camera PC has both `c:\data` and `d:\data` so check all mappings are consistent.    
+In general the IMAT instrument scripts run on NDXIMAT create folders on the relevant remote PC for the data to be stored in (using the mapped drives on the NDX) and then communicates with the IOCs on the remote PC to take data. So NDXIMAT may create folders on e.g. `m:\` and then pass `c:\data` to the remote computer via setting a process variable in the script. In this case if `m:` is used in the relevant camera script then `m:\data` on NDXIMAT must map to `c:\data` on the camera PC so folders are created, if not then the script will fail with a remote directory missing error (read from a directory exisis PV). Drive mappings may vary depending on the camera and script used, and the new IMAT camera PC currently has both `c:\data` and `d:\data` so check all mappings are consistent.    
 
-* M: `c$` on `IMAT-MECAM2`
+* M: `c$` on `IMAT-ME-CAM2` is using that camera/machine
 * E: `IMAT-UCB`
 
 ### Pixelman
