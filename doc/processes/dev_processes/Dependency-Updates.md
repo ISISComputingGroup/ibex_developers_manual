@@ -1,6 +1,8 @@
 # Dependency Updates
 
 After a release, the dependencies of the system should be considered for update. This will ensure that we do not get too far out of date and any upgrade will, hopefully, be small and not require much effort. In general we do not want to be on the bleeding edge but at the last stable release (i.e. prefer LTS versions when they are available). The list of dependencies will be shipped with the release notes and should be kept up-to-date with any notes. This page documents the process of updating.
+If the LTS we are using is not the current one consider updating the LTS version if there is enough time for testing it.
+Much of this can be done in any order, but some things are used in multiple steps, so there is a preparation step to undertake before any of the other updates.
 
 :::{note}
 Any dependencies which should not be updated should be listed with a reason [here](/processes/dev_processes/Unupdated-dependencies).
@@ -8,15 +10,27 @@ Any dependencies which should not be updated should be listed with a reason [her
 When updating dependencies add the new dependencies to the upcoming release notes.
 :::
 
+## Preparation
+### Open JDK
+- Whenever a JDK is mentioned either reference one of these or copy it to an extra location as appropriate.
+- Get the latest AdoptOpen JDK zip file from `https://adoptium.net/releases.html?jvmVariant=hotspot` 
+	- Stay on the LTS versions
+- Unzip the file downloaded above
+- Put a copy of the unzipped JDK in `\\isis\inst$\Kits$\CompGroup\ICP\ibex_client_jdk<jdk_version>`, renaming it to follow the same format
+- Copy the unzipped JDK to `C:\instrument\apps\JDK\<majorver>\` as well ready for your own use
+
 ## WebDashboard
 
-- [Update `tomcat` on external webserver](https://isiscomputinggroup.github.io/ibex_developers_manual/webdashboard/PVWS.html#updating). This is an external-facing process so **must** be kept up-to-date with latest security bug fixes.
+- This should be done outside of ISIS User cycles.
+- [Update `tomcat` on external webserver](https://isiscomputinggroup.github.io/ibex_developers_manual/webdashboard/PVWS.html#updating). This is an external-facing process so **must** be kept up-to-date with latest security bug fixes. Generally this is most readily undertaken as a fresh install.
 - Update java JDK on external webserver. This is used to run tomcat, which is an external-facing process, so **must** be kept up-to-date with latest security bug fixes.
 - Update [javascript dependencies](https://github.com/ISISComputingGroup/WebDashboard/blob/main/package.json). This is done automatically by dependabot, so this step is to ensure that no outstanding dependabot pull requests are unmerged, and to check any dependencies which dependabot is not configured to upgrade.
 
 ## GUI
 
 The GUI has multiple mechanisms for pulling in dependencies, all of which may potentially need updates. You should aim to do one dependency update at a time, testing each update both under the eclipse IDE and maven and committing before moving onto the next update.
+At a minimum the testing should include a build in both and resolution of any errors that may be added, doing so before any changes also allows you to potentially notice any new warnings that may appear.
+Don't forget to make sure that the JRE in use is updated to the one that you should have added in `C:\instrument\apps\JDK\` during the preparation step.
 
 ### `.jar` files
 
@@ -27,6 +41,7 @@ We now only reference a single `.jar` file (`opal`) from the GUI. This is not cu
 This is defined in the file `./base/uk.ac.stfc.isis.ibex.targetplatform/targetplatform.target`
 
 General update process:
+- The most successful iterations of this have done these updates in the XML of the target file rather than via the mechanisms in the GUI.
 - Look for newer versions of the repository. E.g. if the repository url is `http://some.website/releases/1.23`, try visiting `http://some.website/releases` to see whether the releases are listed. If so, point the target platform at the new releases.
 - Some repositories are updated "in-place". Do upgrade these, simply delete and then re-add them to the target platform, when they are re-added they will pick up the latest versions.
 - For maven dependencies referenced in target platform, look up latest version on maven central then update the version number in target platform to correspond. If the version numbers are hardcoded in `feature.xml` or `MANIFEST.MF` for individual plugins, update it there too.
@@ -41,15 +56,15 @@ Tycho and eclipse framework versions are defined in the file `./base/uk.ac.stfc.
 
 ### Client JRE
 
-The GUI builds copy a JRE from `\\isis\inst$\Kits$\CompGroup\ICP\ibex_client_jdk<jdk_version>`. Copy the latest jdk to ICP, rename to follow the same format, and then update `ibex_gui\build\build.bat` to point at the new JRE location.
+The GUI builds copy a JRE from `\\isis\inst$\Kits$\CompGroup\ICP\ibex_client_jdk<jdk_version>`. Update `ibex_gui\build\build.bat` to point at the new JRE location.
 
 ### Pydev
 
 - `git clone --recurse-submodules` the latest version of [our fork](https://github.com/ISISComputingGroup/Pydev) and create a new dependency update branch off of master. 
-- `git clone --recurse-submodules` the latest version of [the upstream](https://github.com/fabioz/Pydev) on to a vendor branch and merge this branch into the dependency update branch.
+- `git clone --recurse-submodules` the latest version of [the upstream](https://github.com/fabioz/Pydev) on to a vendor branch and merge this branch into the dependency update branch, alternatively simply merge the upstream master into the dependency update branch on github.
 - `set "JAVA_TOOL_OPTIONS=-Djdk.xml.maxGeneralEntitySizeLimit=0 -Djdk.xml.totalEntitySizeLimit=0"` after moving to a version of the JDK > 21.
 - Run `mvn install` in the dependency update branch base directory. 
-- After a successful build, create a PR to merge the changes into master, and upload the updated repo to `\\shadow.isis.cclrc.ac.uk\ICP_P2W$`, this latest version should be named 'Pydev'.
+- After a successful build, create a PR to merge the changes into master, and upload the updated repo to `\\shadow.isis.cclrc.ac.uk\ICP_P2W$`, ideally this latest version should be named 'Pydev'.
 - Remove and re-add the Pydev target platform dependency in the GUI
 
 ## Python
@@ -152,8 +167,7 @@ In `create_icp_binaries.bat`, update the unpacked version of MySQL used during t
 In `c:\instrument\apps\epics\support\mysql\master\MySQLCppApp\src\mysql-connector-c++`, update the vendor submodule to a recent version, then rebuild `mysql`, `pvdump`, and then all IOCs, in that order.
 
 ### Java
-- Get the latest AdoptOpen JDK zip file from `https://adoptium.net/releases.html?jvmVariant=hotspot` and put it in `C:\instrument\apps\JDK\<majorver>\`.
-  * Only upgrade major versions to another LTS version.
+- If you have undertaken the preparation steps then your JDK should be up to date in your apps directory, if you haven't done that now would be a good time.
 - Uninstall the older version from control Panel, remove any references from the `PATH` environment variable.
 - Test that running `start_ibex_server.bat` completes successfully, and ensure there are no obvious errors in the IOC log files for:
   * ARBLOCK
@@ -251,4 +265,3 @@ We are using a fork of NICOS. If updating NICOS, ensure that the protocol versio
 - EPICS base
 - Support modules e.g. StreamDevice, asyn, Lua etc.
 - Google test for EPICS (`gtest`) (https://github.com/epics-modules/gtest)
-
