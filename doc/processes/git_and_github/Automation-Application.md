@@ -49,15 +49,13 @@ Add the repository to the list in organisation settings > GitHub Apps > ibex-git
 <details>
 <summary>Installing the application on a host</summary>
 
-This will start with a pull of the application from GitHub.
+This will start with a clone of the application from GitHub.
 The instruction for the configuration settings are held in the repo, and those instructions should be followed.
-Starting the app is all that is needed after that by running `app.py` via python.
+Create a virtual environment with `uv venv`, activate it, and install the dependencies with `uv pip install -r requirements.txt`.
+Starting the app is all that is needed after that by running `app.py` via python manually, or by creating a task scheduler task to do the same. 
 
-Note that this has to use Python 3.10 or higher, and due to constraints on the system deployed to and installing on there, a specific python instance was created, which needs to be used for this. At time of writing, this is Python 3.13, with the following packages installed manually:
-- `plotly`
-- `numpy`
-- `pandas`
-- `tornado`
+This program should be used with a reverse proxy which handles certificates and URL rewriting. On NDAEXTWEB3, we used localhost, port 8443 and reverse proxied to the main address with IIS' [Application request routing](https://www.iis.net/downloads/microsoft/application-request-routing) plugin. 
+
 </details>
 <details>
 <summary>Updating the application</summary>
@@ -86,29 +84,8 @@ This shows a column for each day in a sprint with the number of tickets in each 
 It is updated each day, the first time someone looks at the page.
 </details>
 <details>
-<summary>How to assign the webserver a certificate</summary>
+<summary>How to assign/update the webserver certificate</summary>
 
-1. For access to the host, see the [systems administration wiki](https://shadow.nd.rl.ac.uk/ibex_sysadmin_manual/systems/Webserver.html).
-1. Request a new certificate
-	1. Use OpenSSL to generate a CSR (for simplicity, do this on the host using Git Bash):
-      
-      `openssl req -newkey rsa:2048 -keyout PRIVATEKEY.key -out MYCSR.csr`
-   
-      The answers to the questions are as follows:
-      
-      - Domain name: dataweb2.isis.ac.rl.uk
-      - Organization: UK Research and Innovation
-      - Organizational Unit: STFC
-      - City/locality: Swindon
-      - State/province: Wiltshire
-      - Country/region: GB
+See https://shadow.nd.rl.ac.uk/ibex_sysadmin_manual/systems/Webserver.html#ndaextweb3
 
-      It will ask for a passphrase, in this case we can just leave it blank. Also leave all other answers blank.
-	  
-1. Send the CSR to DI requesting a new certificate (use the group email account)
-	1. Wait for an email back with a link to the signed certificate
-1. Once we receive the certificate back, you will want to download the `Certificate only, PEM encoded` option in this specific case, usual protocol is to download the `w/ chain` option. `openssl x509` reads the first certificate in the file, which is often an intermediate CA cert, and in this case we want it to be the leaf cert.
-1. You should move the old `dataweb2.isis.ac.rl.uk.cer` and `dataweb2.isis.ac.rl.uk.key` (under `C:\users\IBEXbuilder`) to a subfolder in case the current process goes wrong, and you can revert back to them.
-1. Put the new certificate and key files in place of the old ones, making sure the name is the same. Or you may change the JSON bourne webserver python file.
-1. Restart the webserver via the task scheduler.
 </details>
