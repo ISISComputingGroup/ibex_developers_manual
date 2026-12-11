@@ -23,4 +23,4 @@ Rather than pushing the button on the controller you can run
 caput %MYPVPREFIX%MOT:DMC01:SEND_STR_CMD "RS"
 ```
 This is useful if you are testing commands that make use of variables on the galil and you want to clear these
-e.g. when testing power loss detection logic that uses existance of some galil local variables to determine this
+e.g. when testing power loss detection logic that uses existence of some galil local variables to determine this
