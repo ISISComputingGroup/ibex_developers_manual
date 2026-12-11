@@ -13,6 +13,8 @@ You need to define `GALILADDR` and `MTRCTRL` macros - either add to a config or 
 GALIL_01__GALILADDR="COM143 38400"
 GALIL_01__MTRCTRL=1
 ```
+the COM port will be different for you, but keep the 38400 number. This is the baud rate for the galil RS232 serial connection
+which for the office galil is 38400 (you may see 115200 on instruments)
 
 ## Soft Reset Galil
 
