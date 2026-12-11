@@ -6,7 +6,25 @@ there is a galil 2000 series in rack in office
 
 * add moxa in r3 office rack to your computer
 * in `globals.txt` define `GALILCONFIGDIR` to point back at your old settings area e.g. to `c:/instrument/settings/config/ndwABCD/configurations/galil` - by default it look in motor extensions, but it is more convenient to have this defined outside your epics area so you can update that without losing settings 
-* create a `galil01.cmd` in this area looking like https://github.com/ISISComputingGroup/EPICS-motorExtensions/blob/1d224aabdd8016020dd78bb26512ad899c1681f9/settings/oscillatingCollimator/galil01.cmd
+* create a `galil01.cmd` in this area looking like
+```
+GalilCreateController("Galil", "$(GALILADDR)", -20)
+
+GalilCreateAxis("Galil","A",0,"",1)
+GalilCreateAxis("Galil","B",0,"",1)
+GalilCreateAxis("Galil","C",0,"",1)
+GalilCreateAxis("Galil","D",0,"",1)
+GalilCreateAxis("Galil","E",0,"",1)
+GalilCreateAxis("Galil","F",0,"",1)
+GalilCreateAxis("Galil","G",0,"",1)
+GalilCreateAxis("Galil","H",0,"",1)
+
+$(IFNEWGALIL=#) GalilCreateCSAxes("Galil")
+
+GalilStartController("Galil","$(GALIL)/gmc/galil_Default_Header.gmc;$(GALIL)/gmc/galil_Home_Dummy_Move.gmc!$(GALIL)/gmc/galil_Home_Dummy_Move.gmc!$(GALIL)/gmc/galil_Home_Dummy_Move.gmc!$(GALIL)/gmc/galil_Home_Dummy_Move.gmc!$(GALIL)/gmc/galil_Home_Dummy_Move.gmc!$(GALIL)/gmc/galil_Home_Dummy_Move.gmc!$(GALIL)/gmc/galil_Home_Dummy_Move.gmc!$(GALIL)/gmc/galil_Home_Dummy_Move.gmc;$(GALIL)/gmc/galil_Default_Footer.gmc",0,0,3)
+
+$(IFNEWGALIL=#) GalilCreateProfile("Galil", 2000)
+```
 
 You need to define `GALILADDR` and `MTRCTRL` macros - either add to a config or edit globals.txt with something like 
 ```
