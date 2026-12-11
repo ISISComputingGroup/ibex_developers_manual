@@ -44,6 +44,9 @@ After installing eclipse from either of the above sources, you will need to add 
 ``` 
 to the end of `eclipse.ini` (located next to the `eclipse.exe` executable), if it is not already present.
 
+You will also want the eclipse directory to be added to the windows defender exclusion list - eclipse will try and do this for you,
+but best to check afterwards and also add e.g. `c:\Instrument` if that is not already there
+
 {#gui_build_via_eclipse}
 ## Building in Eclipse
 
