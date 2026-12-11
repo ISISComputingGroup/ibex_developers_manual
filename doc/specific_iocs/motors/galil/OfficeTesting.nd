@@ -1,0 +1,15 @@
+# Office Testing
+
+## setup galil in office
+
+there is a galil 2000 series in rack in office
+
+* add moxa in r3 office rack to your computer
+* in `globals.txt` define `GALILCONFIGDIR` to point back at your old settings area e.g. to `c:/instrument/settings/config/ndwABCD/configurations/galil` - by default it look in motor extensions, but it is more convenient to have this defined outside your epics area so you can update that without losing settings 
+* create a `galil01.cmd` in this area looking like https://github.com/ISISComputingGroup/EPICS-motorExtensions/blob/1d224aabdd8016020dd78bb26512ad899c1681f9/settings/oscillatingCollimator/galil01.cmd
+
+You need to define `GALILADDR` and `MTRCTRL` macros - either add to a config or edit globals.txt with something like 
+```
+GALIL_01__GALILADDR="COM143 38400"
+GALIL_01__MTRCTRL=1
+```
