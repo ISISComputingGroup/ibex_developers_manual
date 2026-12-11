@@ -13,3 +13,10 @@ You need to define `GALILADDR` and `MTRCTRL` macros - either add to a config or 
 GALIL_01__GALILADDR="COM143 38400"
 GALIL_01__MTRCTRL=1
 ```
+
+## Soft Reset Galil
+
+Rather than pushing button you can run
+```
+caput %MYPVPREFIX%MOT:DMC01:SEND_STR_CMD "RS"
+```
