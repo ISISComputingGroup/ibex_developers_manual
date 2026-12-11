@@ -22,6 +22,7 @@ Useful information about the Galil can be found on the following pages:
 - [Galil default parameters](galil/Galil-default-parameters)
 - [Galil homing routines](galil/Galil-homing-routines)
 - [Galil userdef records](galil/Galil-Userdef-Records)
+- [Office testing](galil/OfficeTesting)
 
 ## Technical information
 
