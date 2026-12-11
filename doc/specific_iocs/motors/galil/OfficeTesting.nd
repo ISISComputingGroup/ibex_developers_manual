@@ -18,7 +18,9 @@ which for the office galil is 38400 (you may see 115200 on instruments)
 
 ## Soft Reset Galil
 
-Rather than pushing button you can run
+Rather than pushing the button on the controller you can run
 ```
 caput %MYPVPREFIX%MOT:DMC01:SEND_STR_CMD "RS"
 ```
+This is useful if you are testing commands that make use of variables on the galil and you want to clear these
+e.g. when testing power loss detection logic that uses existance of some galil local variables to determine this
