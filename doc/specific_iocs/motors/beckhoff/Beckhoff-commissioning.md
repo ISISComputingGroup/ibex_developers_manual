@@ -48,6 +48,7 @@ Although commissioning a Beckhoff is far simpler than a Galil from an IBEX persp
 - Axis description (`.DESC`) (if not using the `FORWARD_DESC` macro)
 - Soft limits - [ticket to automatically populate](https://github.com/ISISComputingGroup/IBEX/issues/8763)
 - Velocities (`.VELO`, `.JVEL`, `.VMAX` and others) if not using the `FORWARD_VELO` macro.
+- The `.DLY` field - which should be `0.25`
 
 These can be set via a `caput` and will be autosaved thereafter.
 
