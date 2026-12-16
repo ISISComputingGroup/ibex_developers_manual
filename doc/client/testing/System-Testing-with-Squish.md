@@ -171,9 +171,10 @@ java.lang.NoClassDefFoundError: com/froglogic/squish/swt/CompositeResolver
 ```
 when starting the GUI.
 
-### Restart after a Power Cut
+### Restart after a Power Cut/Reboot
 
-After a power cut you will need to log into the machine via RDP and then disconnect using the shortcut on the desktop.
+After a power cut or machine reboot you will need to log into the machine via RDP and then disconnect using the shortcut on the desktop.
+See Jenkins machines on [IBEX system administrator Wiki](https://shadow.nd.rl.ac.uk/ibex_sysadmin_manual/systems/jenkins_machines.html)
 
 ### Diagnosing Error Screenshots
 

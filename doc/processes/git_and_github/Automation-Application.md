@@ -49,27 +49,17 @@ Add the repository to the list in organisation settings > GitHub Apps > ibex-git
 <details>
 <summary>Installing the application on a host</summary>
 
-This will start with a pull of the application from GitHub.
+This will start with a clone of the application from GitHub.
 The instruction for the configuration settings are held in the repo, and those instructions should be followed.
-Starting the app is all that is needed after that by running `app.py` via python.
+Create a virtual environment with `uv venv`, activate it, and install the dependencies with `uv pip install -r requirements.txt`.
+Starting the app is all that is needed after that by running `app.py` via python manually, or by creating a task scheduler task to do the same. 
 
-Note that this has to use Python 3.10 or higher, and due to constraints on the system deployed to and installing on there, a specific python instance was created, which needs to be used for this. At time of writing, this is Python 3.13, with the following packages installed manually:
-- `plotly`
-- `numpy`
-- `pandas`
-- `tornado`
+This program should be used with a reverse proxy which handles certificates and URL rewriting. On NDAEXTWEB3, we used localhost, port 8443 with a reverse proxy to the main address with IIS' [Application request routing](https://www.iis.net/downloads/microsoft/application-request-routing) plugin. 
+
 </details>
 <details>
 <summary>Updating the application</summary>
 This should be as simple as synchronising the fork, and pulling to the server it is installed on.
-</details>
-<details>
-<summary>Installing/Updating the application whilst JSON Bourne is in use</summary>
-In order to simplify the addition of this application to the existing ecosystem, rather than run proxies it has been designed to run alongside an existing Tornado Application JSON Bourne.
-
-Basic installation and update is the same, but an additional step is needed to ensure both sets of code are run, the contents of the automation application, including the updated python, need to be copied into the JSON Bourne directory, and the contents of `webserver_forJSONBourne.py` should be replaced with the contents of `webserver_forJSONBourne_and_git_automation.py`. Alternatively `start_webserver.bat` could be updated to use `webserver_forJSONBourne_and_git_automation.py` instead of the existing `webserver.py`.
-The python made available for the automation application will run JSON Bourne, and `start_webserver.bat` should be updated to use that specific python.
-
 </details>
 <details>
 <summary>Installing the application to the organisation</summary>
@@ -84,4 +74,10 @@ This shows a column for each day in a sprint with the number of tickets in each 
 <details>
 <summary>How it is updated</summary>
 It is updated each day, the first time someone looks at the page.
+</details>
+<details>
+<summary>How to assign/update the webserver certificate</summary>
+
+See https://shadow.nd.rl.ac.uk/ibex_sysadmin_manual/systems/Webserver.html#ndaextweb3
+
 </details>

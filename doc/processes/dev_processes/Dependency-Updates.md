@@ -64,7 +64,7 @@ The GUI builds copy a JRE from `\\isis\inst$\Kits$\CompGroup\ICP\ibex_client_jdk
 - `git clone --recurse-submodules` the latest version of [the upstream](https://github.com/fabioz/Pydev) on to a vendor branch and merge this branch into the dependency update branch, alternatively simply merge the upstream master into the dependency update branch on github.
 - `set "JAVA_TOOL_OPTIONS=-Djdk.xml.maxGeneralEntitySizeLimit=0 -Djdk.xml.totalEntitySizeLimit=0"` after moving to a version of the JDK > 21.
 - Run `mvn install` in the dependency update branch base directory. 
-- After a successful build, create a PR to merge the changes into master, and upload the updated repo to `\\shadow.isis.cclrc.ac.uk\ICP_P2W$`, ideally this latest version should be named 'Pydev'.
+- After a successful build, create a PR to merge the changes into master, and upload the updated repo to `\\shadow.isis.cclrc.ac.uk\ICP_P2W$` (access this file-share via windows explorer), this latest version should be named 'Pydev'.
 - Remove and re-add the Pydev target platform dependency in the GUI
 
 ## Python
@@ -98,7 +98,15 @@ These packages include:
 - [`CaChannel`](https://github.com/isiscomputinggroup/cachannel)
 - [`epicscorelibs_pcas`](https://github.com/isiscomputinggroup/epicscorelibs_pcas)
 - [`epicscorelibs`](https://github.com/isiscomputinggroup/epicscorelibs)
-  - This is currently built manually, generating explicit wheels uploaded to [github releases](https://github.com/ISISComputingGroup/epicscorelibs/releases).
+  - This is currently built manually, generating explicit wheels and manually uploaded to [github releases](https://github.com/ISISComputingGroup/epicscorelibs/releases).
+  - To build these releases from our fork for a specific python version, create a `venv` using `uv` and run the build command in it.
+  - Note that you cannot use an old compiler, you will need visual studio >= 2026 at a minimum.
+```
+uv venv .venv --python 3.14  // replace with python version to be built
+.venv\Scripts\activate
+uv pip install build
+python -m build --wheel
+```
 
 {#dep_update_venvs}
 #### Virtual environments for our packages
@@ -241,16 +249,17 @@ Update `EPICS\ISIS\IocLogServer\master\LogServer\pom.xml` with new dependency ve
 
 ## Cygwin Tools
 
-`procServ`, `conserver` and `console` are cygwin applications, compiled copies of which are kept centrally in `ICP_Binaries\EPICS_Tools` and then copied into subdirectories of `tools/master` of the EPICS distribution during a build. Their source code is located in the https://github.com/ISISComputingGroup/EPICS-tools repository and they are built by the EPICS_tools Jenkins job which places new versions in `kits$\EPICS_Tools`. The Jenkins job only runs when requested.
+`procServ`, `conserver` and `console` are cygwin applications, compiled copies of which are kept centrally in `ICP_Binaries\EPICS_Tools` and then copied into subdirectories of `tools/master` of the EPICS distribution during a build. Their source code is located in the https://github.com/ISISComputingGroup/EPICS-tools repository and they are built by the `EPICS_tools` Jenkins job which places new versions in `kits$\EPICS_Tools`. The Jenkins job only runs when requested.
 
 If you update the source code of procServ/conserver the following applies too, but we should also update `cygwin` and rebuild the binaries periodically even if the source code is unchanged. To publish new binaries:
 - determine the host running the Jenkins job, look at the LABEL parameter of the build (this is currently ndhspare53)
+- mark the node as `temporarily offline` to stop any new jobs running, and kill any existing jobs running there. This is probably not strictly necessary as these installations are not used by jobs directly, but is an additional safety precaution.
 - log onto the machine and update cygwin - goto https://www.cygwin.com/ in a web browser from the machine and download and run `setup-x86_64.exe`
-- let it update packages
+- let it update packages, you don't need to select any additional packages on the screen presented just press `Next`
 
-There are two cygwin distributions on the computer in `c:\cygwin64` and `c:\mini_cygwin64`, the one in `cygwin64` is used to build programs and the one in `mini_cygwin64` is a minimal distribution that is copied to the instrument along with the built procServ/conserver programs to provide a runtime environment. Both of these need to be updated, so you will **need to run the above setup twice** changing the installation directory between runs. when you update `c:\mini_cygwin64` there will likely be very few packages and nothing additional needs to be done other than update it. After you update the main `cygwin64` you will need to disable `ASLR` on cygwin1.dll - you can do this by running from a command window `disable_aslr.bat` (this is in the EPICS/too/master directory). If cygwin was installed from an admin account, then `disable_aslr` will need to be run from an admin terminal too or else you will get an access denied error when it tries to update the dll    
+There are two cygwin distributions on the computer in `c:\cygwin64` and `c:\mini_cygwin64`, the one in `cygwin64` is used to build programs and the one in `mini_cygwin64` is a minimal distribution that is copied to the instrument along with the built procServ/conserver programs to provide a runtime environment. Both of these need to be updated, so you will **need to run the above setup program twice** changing the installation directory between runs. When you update `c:\mini_cygwin64` there will likely be very few packages and nothing additional needs to be done other than update it. After you update the main `cygwin64` you will need to disable `ASLR` on `cygwin1.dll` - you can do this by running from a command window `disable_aslr.bat` (this is in the EPICS/too/master directory). If cygwin was installed from an admin account, then `disable_aslr` will need to be run from an admin terminal too or else you will get an access denied error when it tries to update the dll    
 
-- now start the jenkins EPICS_Tools job, this will build and update `kits$\Binaries\EPICS_Tools` 
+- now re-enable the node and start the jenkins `EPICS_Tools` job, this will build and update `kits$\Binaries\EPICS_Tools` 
 
 ## NICOS
 [Nicos Dependency update steps](/system_components/nicos/Developing-NICOS).

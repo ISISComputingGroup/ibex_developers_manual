@@ -33,12 +33,7 @@ install_pre_commit_hook.bat
 {#gui_build_install_eclipse}
 ## Installing Eclipse
 
-You must use a version of eclipse which supports the RCP and Java versions currently in use by the client. There are
-two options for this:
-- Download a recent Eclipse version directly from
-[the eclipse website](https://www.eclipse.org/downloads/packages/); choose the package for "RCP and RAP developers"
-- Use the most recent version in `\\isis\inst$\Kits$\CompGroup\ICP\Developer Tools` (which is simply a download from
-the Eclipse website, at a specific version).
+You must use a version of eclipse which supports the RCP and Java versions currently in use by the client. Download a recent Eclipse version directly from [the eclipse website](https://www.eclipse.org/downloads/packages/); choose the package for "RCP and RAP developers"
 
 By convention eclipse versions are installed into `c:\tools`, for example in 
 `c:\tools\eclipse-rcp-2024-06-R-win32-x86_64`.
@@ -48,6 +43,9 @@ After installing eclipse from either of the above sources, you will need to add 
 -Djdk.util.zip.disableZip64ExtraFieldValidation=true
 ``` 
 to the end of `eclipse.ini` (located next to the `eclipse.exe` executable), if it is not already present.
+
+You will also want the eclipse directory to be added to the windows defender exclusion list - eclipse will try and do this for you,
+but best to check afterwards and also add e.g. `c:\Instrument` if that is not already there
 
 {#gui_build_via_eclipse}
 ## Building in Eclipse
