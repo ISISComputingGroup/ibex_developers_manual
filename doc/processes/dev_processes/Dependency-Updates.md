@@ -228,9 +228,9 @@ To update the CS-Studio components that the GUI uses:
 ## ActiveMQ
 
 To update ActiveMQ in epics:
+  - update vendor branch as per https://isiscomputinggroup.github.io/ibex_developers_manual/processes/git_and_github/Adding-new-modules-via-Git.html#updating-vendor-branch
   - Create a new branch on `...\EPICS\ISIS\ActiveMQ\master`.
-  - Put the latest ActiveMQ version (from https://activemq.apache.org/) on the vendor branch that already exists on the repo.
-  - Merge the vendor branch into your new branch
+  - Merge the vendor branch into your new branch resolving any merge conflicts
   - Create a PR to merge this in to master (this PR will be merged as part of the update dependencies ticket).
 
 ## IOCLogServer
