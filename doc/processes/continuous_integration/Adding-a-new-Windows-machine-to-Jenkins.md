@@ -46,6 +46,7 @@ The bare minimum requirements for an EPICS/GUI/Uktena build node are:
 - git
 - TwinCAT bits
 - `symstore` (`\\isis\inst$\Kits$\CompGroup\ICP\winsdk`)
+- [uv](https://docs.astral.sh/uv/getting-started/installation)
 
 ### System tests node
 
