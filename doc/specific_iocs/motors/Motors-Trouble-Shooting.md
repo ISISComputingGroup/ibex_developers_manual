@@ -89,9 +89,10 @@ This may be because the hardware flow control is blocking the communications; th
 ## Galil General
 
 ### The Galil controller has been power cycled
-The Galil driver keeps track of this by setting a variable on the controller via `MOT:DMC[controller number]:PWRDET:SP` and monitoring the value on the galil. If `MOT:DMC[controller number]:PWRDET:SP` and `MOT:DMC[controller number]:PWRDET` diverge then the galil has lost power and the positions may not be correct. This is checked every 5 minutes, and monitored by Nagios. The value is automatically changed after a successful check to avoid burning a value into the galil leading to a power cycle being missed.
 
-If Nagios is reporting a power cycled galil (`ERROR: galils 0x power check failed`), ensure the positions have been corrected (by homing or other means, this may be unnecessary if there are absolute encoders), and clear the error by writing to `IN:[INSTRUMENT]:MOT:DMC[controller number]:PWRDET:RESET:SP`.
+The Galil driver keeps track of this by setting per axis variables on the controller via `MOT:MTRxx_PD_SP` PV and monitoring the value on the galil. If `MOT:MTRxx_PD_SP` and `MOT:MTRxx_PD` diverge then the galil has lost power and the motor position readbacks may not be correct. This is checked every 10 seconds locally, and by nagios every 5 minutes via an axis summary PV `MOT:DMCxx:PWRDET:ALERT` that says if one of more axes have an issue. The test value is automatically changed periodically to avoid burning a value into the galil leading to a power cycle being missed. Enabling or disabling power detection can be done via the motor OPI on a per axis basis, as well as clearing an existing warning. Redefining a position or homing an axis automatically clears an error. There is now no single PV to clear all power issues on a controller, an individual axis can be cleared by writing to `MOT:MTRxx_PD_RESET` or using GUI to dismiss current warning, home/defining a position, or disabling power detection for that axis.
+
+If Nagios is reporting a power cycled galil (`ERROR: galils 0x power check failed`), ensure the positions have been corrected (by homing or other means, this may be unnecessary if there are absolute encoders)
 
 ### The Galil reports being at home when it is at a limit, not at the limit switch
 
